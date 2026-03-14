@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - LoopMart</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/index.html" class="navbar-brand">
+      <div class="brand-icon">L</div>
+      LoopMart
+    </a>
+    <div class="navbar-right">
+      <div id="nav-auth" class="d-flex gap-1">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+      <div id="nav-user" class="user-menu" style="display:none">
+        <div class="user-menu-toggle">
+          <div class="user-avatar">A</div>
+          <span id="nav-user-name">Admin</span> ▾
+        </div>
+        <div class="dropdown-menu">
+          <a href="/index.html">View Store</a>
+          <div class="dropdown-divider"></div>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <h2>Admin Panel</h2>
+      <p>LoopMart Management</p>
+    </div>
+    <nav class="admin-nav">
+      <a href="/admin/dashboard.html" class="active">📊 Dashboard</a>
+      <a href="/admin/users.html">👥 Users</a>
+      <a href="/admin/products.html">📦 Products</a>
+      <a href="/admin/rentals.html">🔄 Rentals</a>
+      <a href="/admin/transactions.html">💳 Transactions</a>
+      <div style="border-top: 1px solid var(--gray-700); margin: 1rem 0; padding-top: 1rem;">
+        <a href="/index.html">🏠 View Store</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Admin Content -->
+  <main class="admin-content">
+    <div class="dashboard-header">
+      <h1>Dashboard Overview</h1>
+      <span class="text-muted">Welcome to LoopMart Admin</span>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="admin-grid mb-4">
+      <div class="stat-card">
+        <div class="stat-number" id="total-users">—</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+      <div class="stat-card secondary">
+        <div class="stat-number" id="total-products">—</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="stat-card success">
+        <div class="stat-number" id="total-orders">—</div>
+        <div class="stat-label">Orders</div>
+      </div>
+      <div class="stat-card" style="border-left-color: var(--secondary)">
+        <div class="stat-number" id="total-rentals">—</div>
+        <div class="stat-label">Rental Listings</div>
+      </div>
+      <div class="stat-card warning">
+        <div class="stat-number" id="pending-products">—</div>
+        <div class="stat-label">Pending Products</div>
+      </div>
+      <div class="stat-card" style="border-left-color: var(--warning)">
+        <div class="stat-number" id="pending-rentals">—</div>
+        <div class="stat-label">Pending Rentals</div>
+      </div>
+    </div>
+
+    <!-- Revenue Card -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <h3>Total Revenue (Paid Orders)</h3>
+        <div class="stat-number mt-2" id="total-revenue" style="color:var(--success);">—</div>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="card">
+      <div class="card-body">
+        <h3 class="mb-3">Quick Actions</h3>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="/admin/products.html" class="btn btn-outline">Review Pending Products</a>
+          <a href="/admin/rentals.html" class="btn btn-outline">Review Pending Rentals</a>
+          <a href="/admin/users.html" class="btn btn-outline">Manage Users</a>
+          <a href="/admin/transactions.html" class="btn btn-outline">View Transactions</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

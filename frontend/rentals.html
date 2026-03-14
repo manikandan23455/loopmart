@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rentals - LoopMart</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/index.html" class="navbar-brand">
+      <div class="brand-icon">L</div>
+      LoopMart
+    </a>
+    <div class="navbar-nav">
+      <a href="/products.html">Shop</a>
+      <a href="/rentals.html" class="active">Rentals</a>
+      <span id="nav-seller" style="display:none"><a href="/seller-dashboard.html">Seller</a></span>
+      <span id="nav-admin" style="display:none"><a href="/admin/dashboard.html">Admin</a></span>
+    </div>
+    <div class="navbar-right">
+      <div id="nav-auth" class="d-flex gap-1">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <div id="nav-user" class="user-menu" style="display:none">
+        <a href="/cart.html" class="cart-badge btn btn-outline btn-sm">
+          🛒 <span id="cart-count">0</span>
+        </a>
+        <div class="user-menu-toggle">
+          <div class="user-avatar">U</div>
+          <span id="nav-user-name">User</span> ▾
+        </div>
+        <div class="dropdown-menu">
+          <a href="/cart.html">My Cart</a>
+          <div class="dropdown-divider"></div>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container page-body">
+  <div class="layout-with-sidebar">
+    <!-- Sidebar Filters -->
+    <aside class="sidebar">
+      <h4>Filter Rentals</h4>
+      <form id="rental-filter-form">
+        <div class="form-group">
+          <label class="form-label">Search</label>
+          <input type="text" id="search-q" class="form-control" placeholder="Search rentals...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="filter-category" class="form-control">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Min Price/Day ($)</label>
+          <input type="number" id="min-price" class="form-control" placeholder="0" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Max Price/Day ($)</label>
+          <input type="number" id="max-price" class="form-control" placeholder="Any" min="0">
+        </div>
+        <button type="submit" class="btn btn-secondary btn-block">Search</button>
+        <button type="button" id="clear-rental-filters" class="btn btn-outline btn-block mt-1">Clear</button>
+      </form>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Rental Listings</h2>
+        <span class="text-muted small">Rent what you need</span>
+      </div>
+      <div id="rentals-grid" class="rentals-grid"></div>
+    </main>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/rentals.js"></script>
+<script>
+  // Load categories into filter
+  document.addEventListener('DOMContentLoaded', async () => {
+    try {
+      const cats = await fetchAPI('/categories');
+      const sel = document.getElementById('filter-category');
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c._id;
+        opt.textContent = c.name;
+        sel.appendChild(opt);
+      });
+    } catch(e) {}
+  });
+</script>
+</body>
+</html>

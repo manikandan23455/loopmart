@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Rentals - Admin - LoopMart</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/index.html" class="navbar-brand">
+      <div class="brand-icon">L</div>
+      LoopMart
+    </a>
+    <div class="navbar-right">
+      <div id="nav-auth" class="d-flex gap-1">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+      <div id="nav-user" class="user-menu" style="display:none">
+        <div class="user-menu-toggle">
+          <div class="user-avatar">A</div>
+          <span id="nav-user-name">Admin</span> ▾
+        </div>
+        <div class="dropdown-menu">
+          <a href="/index.html">View Store</a>
+          <div class="dropdown-divider"></div>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <h2>Admin Panel</h2>
+      <p>LoopMart Management</p>
+    </div>
+    <nav class="admin-nav">
+      <a href="/admin/dashboard.html">📊 Dashboard</a>
+      <a href="/admin/users.html">👥 Users</a>
+      <a href="/admin/products.html">📦 Products</a>
+      <a href="/admin/rentals.html" class="active">🔄 Rentals</a>
+      <a href="/admin/transactions.html">💳 Transactions</a>
+      <div style="border-top: 1px solid var(--gray-700); margin: 1rem 0; padding-top: 1rem;">
+        <a href="/index.html">🏠 View Store</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="admin-content" data-page="admin-rentals">
+    <div class="dashboard-header">
+      <h1>Manage Rental Listings</h1>
+    </div>
+
+    <!-- Status Filters -->
+    <div class="d-flex gap-1 mb-3">
+      <button class="btn btn-outline btn-sm" data-status-filter="">All</button>
+      <button class="btn btn-outline btn-sm" data-status-filter="pending">Pending</button>
+      <button class="btn btn-outline btn-sm" data-status-filter="approved">Approved</button>
+      <button class="btn btn-outline btn-sm" data-status-filter="rejected">Rejected</button>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Owner</th>
+            <th>Price/Day</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rentals-tbody">
+          <tr><td colspan="5" class="text-center">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

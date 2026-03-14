@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental Detail - LoopMart</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/index.html" class="navbar-brand">
+      <div class="brand-icon">L</div>
+      LoopMart
+    </a>
+    <div class="navbar-nav">
+      <a href="/products.html">Shop</a>
+      <a href="/rentals.html">Rentals</a>
+      <span id="nav-seller" style="display:none"><a href="/seller-dashboard.html">Seller</a></span>
+      <span id="nav-admin" style="display:none"><a href="/admin/dashboard.html">Admin</a></span>
+    </div>
+    <div class="navbar-right">
+      <div id="nav-auth" class="d-flex gap-1">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <div id="nav-user" class="user-menu" style="display:none">
+        <a href="/cart.html" class="cart-badge btn btn-outline btn-sm">
+          🛒 <span id="cart-count">0</span>
+        </a>
+        <div class="user-menu-toggle">
+          <div class="user-avatar">U</div>
+          <span id="nav-user-name">User</span> ▾
+        </div>
+        <div class="dropdown-menu">
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container page-body">
+  <div class="mb-3">
+    <a href="/rentals.html" class="text-muted small">← Back to Rentals</a>
+  </div>
+
+  <div class="product-detail-layout">
+    <!-- Rental Images -->
+    <div id="rental-images">
+      <div class="no-image-placeholder">Loading...</div>
+    </div>
+
+    <!-- Rental Info -->
+    <div>
+      <h1 id="rental-title">Loading...</h1>
+
+      <!-- Prices -->
+      <div class="rental-prices mt-2 mb-3">
+        <div class="rental-price-item">
+          <strong id="rental-price-day">—</strong>
+          <span class="text-muted small">per day</span>
+        </div>
+        <div class="rental-price-item">
+          <strong id="rental-price-week">—</strong>
+          <span class="text-muted small">per week</span>
+        </div>
+        <div class="rental-price-item">
+          <strong id="rental-price-month">—</strong>
+          <span class="text-muted small">per month</span>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Security Deposit:</span>
+        <span id="rental-deposit">—</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Condition:</span>
+        <span id="rental-condition">—</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Owner:</span>
+        <span id="rental-owner">—</span>
+      </div>
+
+      <div class="mt-2 mb-3">
+        <p id="rental-description" class="text-muted">Loading...</p>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="card">
+        <div class="card-body">
+          <h4 class="mb-3">Book This Item</h4>
+          <form id="booking-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Start Date *</label>
+                <input type="date" id="booking-start-date" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">End Date *</label>
+                <input type="date" id="booking-end-date" class="form-control" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pricing Period</label>
+              <select id="duration-type" class="form-control">
+                <option value="daily">Daily Rate</option>
+                <option value="weekly">Weekly Rate</option>
+                <option value="monthly">Monthly Rate</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes (optional)</label>
+              <textarea id="booking-notes" class="form-control" rows="2" placeholder="Any special requests..."></textarea>
+            </div>
+            <div id="booking-total" class="booking-total-display" style="display:none;"></div>
+            <button type="submit" class="btn btn-secondary btn-block btn-lg mt-2">Book Now</button>
+            <p class="text-muted small text-center mt-2">You must be logged in to book</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/rentals.js"></script>
+<script>
+  // Show booking-total when calculated
+  document.addEventListener('DOMContentLoaded', () => {
+    ['booking-start-date', 'booking-end-date', 'duration-type'].forEach(id => {
+      document.getElementById(id)?.addEventListener('change', () => {
+        const el = document.getElementById('booking-total');
+        if (el && el.textContent) el.style.display = 'block';
+      });
+    });
+  });
+</script>
+</body>
+</html>
