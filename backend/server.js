@@ -179,6 +179,8 @@ const staticLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 1000, standardH
 app.get('*', staticLimiter, (req, res) => {
   if (!req.path.startsWith('/api') && !req.path.startsWith('/uploads')) {
     res.sendFile(path.join(__dirname, '../frontend/index.html'));
+  } else {
+    res.status(404).json({ message: 'Not found' });
   }
 });
 
