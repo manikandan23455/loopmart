@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - LoopMart</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/index.html" class="navbar-brand">
+      <div class="brand-icon">L</div>
+      LoopMart
+    </a>
+    <div class="navbar-nav">
+      <a href="/products.html">Shop</a>
+      <a href="/cart.html">← Back to Cart</a>
+    </div>
+    <div class="navbar-right">
+      <div id="nav-auth" class="d-flex gap-1">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+      <div id="nav-user" class="user-menu" style="display:none">
+        <div class="user-menu-toggle">
+          <div class="user-avatar">U</div>
+          <span id="nav-user-name">User</span> ▾
+        </div>
+        <div class="dropdown-menu">
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container page-body">
+  <h1 class="mb-3">Checkout</h1>
+
+  <div class="cart-layout">
+    <!-- Checkout Form -->
+    <div>
+      <div class="card">
+        <div class="card-body">
+          <h3 class="mb-3">Shipping Details</h3>
+          <form id="checkout-form">
+            <div class="form-group">
+              <label class="form-label" for="shipping-address">Shipping Address</label>
+              <textarea id="shipping-address" class="form-control" rows="3"
+                placeholder="Enter your full shipping address" required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="payment-method">Payment Method</label>
+              <select id="payment-method" class="form-control">
+                <option value="cod">Cash on Delivery</option>
+                <option value="card">Credit/Debit Card</option>
+                <option value="wallet">Digital Wallet</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Place Order</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div>
+      <div class="card">
+        <div class="card-body">
+          <h3 class="mb-3">Order Summary</h3>
+          <div id="checkout-summary">
+            <div class="loading">Loading cart</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/cart.js"></script>
+</body>
+</html>

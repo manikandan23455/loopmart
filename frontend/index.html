@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoopMart - Buy, Sell & Rent</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/index.html" class="navbar-brand">
+      <div class="brand-icon">L</div>
+      LoopMart
+    </a>
+    <div class="navbar-nav">
+      <a href="/products.html">Shop</a>
+      <a href="/rentals.html">Rentals</a>
+      <a href="/cart.html">Cart</a>
+      <span id="nav-seller" style="display:none"><a href="/seller-dashboard.html">Seller Dashboard</a></span>
+      <span id="nav-admin" style="display:none"><a href="/admin/dashboard.html">Admin</a></span>
+    </div>
+    <div class="navbar-right">
+      <div id="nav-auth" class="d-flex gap-1">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <div id="nav-user" class="user-menu" style="display:none">
+        <a href="/cart.html" class="cart-badge btn btn-outline btn-sm">
+          🛒 <span id="cart-count">0</span>
+        </a>
+        <div class="user-menu-toggle">
+          <div class="user-avatar">U</div>
+          <span id="nav-user-name">User</span> ▾
+        </div>
+        <div class="dropdown-menu">
+          <a href="/products.html">My Orders</a>
+          <div class="dropdown-divider"></div>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1>Buy, Sell &amp; Rent<br>Everything You Need</h1>
+    <p>LoopMart is your one-stop platform for buying new and used products, listing items for sale, and renting out the things you own.</p>
+    <div class="hero-actions">
+      <a href="/products.html" class="btn btn-white btn-lg">Shop Now</a>
+      <a href="/rentals.html" class="btn btn-outline-white btn-lg">Browse Rentals</a>
+      <a href="/register.html" class="btn btn-outline-white btn-lg">Start Selling</a>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <h2 class="section-title">Why LoopMart?</h2>
+    <p class="section-subtitle">The smart marketplace for the circular economy</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🛒</div>
+        <h4>Buy</h4>
+        <p class="text-muted small">Find new and used products at great prices from verified sellers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h4>Sell</h4>
+        <p class="text-muted small">List your items and reach thousands of buyers instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h4>Rent</h4>
+        <p class="text-muted small">Rent what you need short-term or earn by renting out your stuff.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h4>Secure</h4>
+        <p class="text-muted small">Safe transactions with verified users and secure payments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Get started in three simple steps</p>
+    <div class="steps-grid">
+      <div>
+        <div class="step-icon">1</div>
+        <h3>Create Account</h3>
+        <p class="text-muted">Sign up as a buyer, seller, or both. It's free and takes less than a minute.</p>
+      </div>
+      <div>
+        <div class="step-icon secondary">2</div>
+        <h3>Browse or List</h3>
+        <p class="text-muted">Shop from thousands of products, or list your own items in minutes.</p>
+      </div>
+      <div>
+        <div class="step-icon success">3</div>
+        <h3>Buy, Sell or Rent</h3>
+        <p class="text-muted">Complete transactions securely and manage everything from your dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color:white; text-align:center;">
+  <div class="container">
+    <h2 style="color:white; margin-bottom:1rem;">Ready to Get Started?</h2>
+    <p style="opacity:0.9; margin-bottom:2rem; font-size:1.1rem;">Join thousands of users buying, selling, and renting on LoopMart.</p>
+    <div class="d-flex gap-2 justify-content-center flex-wrap">
+      <a href="/register.html" class="btn btn-white btn-lg">Create Free Account</a>
+      <a href="/products.html" class="btn btn-outline-white btn-lg">Browse Products</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">LoopMart</div>
+        <p class="footer-desc">The circular economy marketplace where you can buy, sell, and rent everything you need.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/products.html">All Products</a></li>
+          <li><a href="/rentals.html">Rentals</a></li>
+          <li><a href="/cart.html">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sell</h4>
+        <ul>
+          <li><a href="/register.html">Start Selling</a></li>
+          <li><a href="/seller-dashboard.html">Seller Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <ul>
+          <li><a href="/login.html">Login</a></li>
+          <li><a href="/register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 LoopMart. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

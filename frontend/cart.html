@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - LoopMart</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="/index.html" class="navbar-brand">
+      <div class="brand-icon">L</div>
+      LoopMart
+    </a>
+    <div class="navbar-nav">
+      <a href="/products.html">Shop</a>
+      <a href="/rentals.html">Rentals</a>
+      <span id="nav-seller" style="display:none"><a href="/seller-dashboard.html">Seller</a></span>
+      <span id="nav-admin" style="display:none"><a href="/admin/dashboard.html">Admin</a></span>
+    </div>
+    <div class="navbar-right">
+      <div id="nav-auth" class="d-flex gap-1">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+      <div id="nav-user" class="user-menu" style="display:none">
+        <div class="user-menu-toggle">
+          <div class="user-avatar">U</div>
+          <span id="nav-user-name">User</span> ▾
+        </div>
+        <div class="dropdown-menu">
+          <a href="/cart.html">My Cart</a>
+          <div class="dropdown-divider"></div>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container page-body">
+  <div class="page-header" style="background:none; border:none; padding:0 0 1rem 0;">
+    <h1>Shopping Cart</h1>
+  </div>
+
+  <div class="cart-layout">
+    <div id="cart-items"></div>
+    <div id="cart-summary"></div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/cart.js"></script>
+</body>
+</html>
